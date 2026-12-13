@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D6E5B"/>
+      <stop offset="100%" stop-color="#074B3E"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCD34D"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bgGrad)"/>
+  <rect x="22" y="22" width="468" height="468" rx="92" fill="none" stroke="#FCD34D" stroke-opacity="0.28" stroke-width="4"/>
+  <!-- Islamic eight-pointed star aura -->
+  <g transform="translate(256 238)">
+    <rect x="-112" y="-112" width="224" height="224" rx="22" fill="#0F826C" fill-opacity="0.45" stroke="#FCD34D" stroke-opacity="0.45" stroke-width="3"/>
+    <rect x="-112" y="-112" width="224" height="224" rx="22" transform="rotate(45)" fill="#0F826C" fill-opacity="0.45" stroke="#FCD34D" stroke-opacity="0.45" stroke-width="3"/>
+  </g>
+  <!-- Open Mushaf pages -->
+  <g transform="translate(256 268)">
+    <!-- Book spine shadow -->
+    <path d="M-148 -74 C-148 -84 -138 -92 -126 -90 L-10 -70 C-4 -69 0 -64 0 -58 L0 74 C0 68 -8 63 -18 61 L-132 42 C-142 40 -148 32 -148 22 Z" fill="#FFFDF7"/>
+    <path d="M148 -74 C148 -84 138 -92 126 -90 L10 -70 C4 -69 0 -64 0 -58 L0 74 C0 68 8 63 18 61 L132 42 C142 40 148 32 148 22 Z" fill="#F8F4E8"/>
+    <!-- Book cover base -->
+    <path d="M-162 -56 L-148 -56 L-148 30 C-148 40 -140 48 -130 50 L-8 70 L8 70 L130 50 C140 48 148 40 148 30 L148 -56 L162 -56 L162 42 C162 54 152 64 140 66 L10 88 C3 89 -3 89 -10 88 L-140 66 C-152 64 -162 54 -162 42 Z" fill="url(#goldGrad)"/>
+    <!-- Quran text lines left -->
+    <line x1="-120" y1="-44" x2="-28" y2="-29" stroke="#0D6E5B" stroke-width="8" stroke-linecap="round"/>
+    <line x1="-120" y1="-16" x2="-28" y2="-1" stroke="#0D6E5B" stroke-opacity="0.7" stroke-width="8" stroke-linecap="round"/>
+    <line x1="-120" y1="12" x2="-40" y2="25" stroke="#0D6E5B" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round"/>
+    <!-- Quran text lines right -->
+    <line x1="120" y1="-44" x2="28" y2="-29" stroke="#0D6E5B" stroke-width="8" stroke-linecap="round"/>
+    <line x1="120" y1="-16" x2="28" y2="-1" stroke="#0D6E5B" stroke-opacity="0.7" stroke-width="8" stroke-linecap="round"/>
+    <line x1="120" y1="12" x2="40" y2="25" stroke="#0D6E5B" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <!-- Sound wave / crescent top -->
+  <g transform="translate(256 122)">
+    <rect x="-6" y="-24" width="12" height="48" rx="6" fill="url(#goldGrad)"/>
+    <rect x="-30" y="-15" width="12" height="30" rx="6" fill="#FDE68A"/>
+    <rect x="18" y="-15" width="12" height="30" rx="6" fill="#FDE68A"/>
+    <rect x="-54" y="-8" width="12" height="16" rx="6" fill="#FDE68A" fill-opacity="0.75"/>
+    <rect x="42" y="-8" width="12" height="16" rx="6" fill="#FDE68A" fill-opacity="0.75"/>
+  </g>
+</svg>

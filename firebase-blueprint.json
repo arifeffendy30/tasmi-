@@ -1,0 +1,205 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil akun belajar anak yang terhubung dengan akun Google pengguna.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID pemilik akun Firebase Auth.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Nama panggilan anak.",
+          "maxLength": 28
+        },
+        "gender": {
+          "type": "string",
+          "description": "Pilihan akun anak laki-laki atau perempuan.",
+          "enum": ["laki", "perempuan"]
+        },
+        "grade": {
+          "type": "integer",
+          "description": "Tingkat kelas SD (1 sampai 6)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan dokumen dari server."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan terakhir dari server."
+        }
+      },
+      "required": ["ownerId", "name", "gender", "grade", "createdAt", "updatedAt"]
+    },
+    "SurahProgress": {
+      "title": "SurahProgress",
+      "description": "Rekap pencapaian terbaik anak untuk setiap surah dari 114 surah Al-Qur'an.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID pemilik pencapaian surah.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "surahNumber": {
+          "type": "integer",
+          "description": "Nomor urut surah (1 sampai 114)."
+        },
+        "surahName": {
+          "type": "string",
+          "description": "Nama surah dalam Bahasa Indonesia.",
+          "maxLength": 64
+        },
+        "bestAccuracy": {
+          "type": "integer",
+          "description": "Skor ketepatan tertinggi (0 sampai 100)."
+        },
+        "bestStars": {
+          "type": "integer",
+          "description": "Bintang tertinggi yang diraih (1 sampai 3)."
+        },
+        "attemptsCount": {
+          "type": "integer",
+          "description": "Jumlah total latihan untuk surah ini."
+        },
+        "lastMode": {
+          "type": "string",
+          "description": "Mode latihan terakhir.",
+          "enum": ["rekam", "live"]
+        },
+        "lastPracticedAt": {
+          "type": "integer",
+          "description": "Timestamp epoch milidetik latihan terakhir."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan dokumen dari server."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan terakhir dari server."
+        }
+      },
+      "required": [
+        "ownerId",
+        "surahNumber",
+        "surahName",
+        "bestAccuracy",
+        "bestStars",
+        "attemptsCount",
+        "lastMode",
+        "lastPracticedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PracticeSession": {
+      "title": "PracticeSession",
+      "description": "Ringkasan riwayat satu sesi setoran atau simak langsung.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID pemilik sesi latihan.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "sessionId": {
+          "type": "string",
+          "description": "ID unik sesi latihan.",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "timestamp": {
+          "type": "integer",
+          "description": "Waktu latihan (epoch milidetik)."
+        },
+        "surahNumber": {
+          "type": "integer",
+          "description": "Nomor surah (1 sampai 114)."
+        },
+        "surahName": {
+          "type": "string",
+          "description": "Nama surah.",
+          "maxLength": 64
+        },
+        "verseRange": {
+          "type": "string",
+          "description": "Rentang ayat setoran.",
+          "maxLength": 32
+        },
+        "mode": {
+          "type": "string",
+          "description": "Mode setoran.",
+          "enum": ["rekam", "live"]
+        },
+        "method": {
+          "type": "string",
+          "description": "Metode pelafalan.",
+          "enum": ["wafa", "standar"]
+        },
+        "accuracy": {
+          "type": "integer",
+          "description": "Skor ketepatan bacaan (0 sampai 100)."
+        },
+        "mistakesCount": {
+          "type": "integer",
+          "description": "Jumlah koreksi kata atau tajwid."
+        },
+        "forgottenCount": {
+          "type": "integer",
+          "description": "Jumlah bagian yang terlupa."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Ringkasan evaluasi dari pembimbing.",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pencatatan dokumen dari server."
+        }
+      },
+      "required": [
+        "ownerId",
+        "sessionId",
+        "timestamp",
+        "surahNumber",
+        "surahName",
+        "verseRange",
+        "mode",
+        "method",
+        "accuracy",
+        "mistakesCount",
+        "forgottenCount",
+        "summary",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil akun anak per pengguna terautentikasi."
+    },
+    "/users/{userId}/surahProgress/{surahId}": {
+      "schema": { "$ref": "#/entities/SurahProgress" },
+      "description": "Pencapaian surah (1-114) milik pengguna."
+    },
+    "/users/{userId}/practiceSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/PracticeSession" },
+      "description": "Riwayat sesi setoran & muraja'ah milik pengguna."
+    }
+  }
+}

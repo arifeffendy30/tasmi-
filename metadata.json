@@ -1,0 +1,6 @@
+{
+  "name": "Tasmi' Al-Qur'an",
+  "description": "Aplikasi penyimak dan perekam bacaan Al-Qur'an berbasis suara untuk mengoreksi tajwid, harakat, dan mengingatkan ayat yang terlupa.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
